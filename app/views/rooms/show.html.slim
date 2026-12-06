@@ -1,0 +1,10 @@
+.container.py-4
+  h1 Номер #{@room.number}
+  p Тип номера: #{@room.room_type}
+  p Вместимость: #{@room.capacity} чел.
+  p
+    | Цена за ночь: 
+    = number_to_currency(@room.price_per_night, unit: "₽", format: "%n %u", precision: 2, separator: ",", delimiter: " ")
+
+  = render "bookings/booking_form"
+  = link_to "К списку номеров", rooms_path, class: "btn btn-link mt-3"

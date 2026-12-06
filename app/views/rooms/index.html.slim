@@ -1,2 +1,5 @@
-h1 Rooms#index
-p Find me in app/views/rooms/index.html.slim
+.container.py-4
+  h1.mb-4 Номера отеля
+  .row.row-cols-1.row-cols-md-3.g-3
+    - @rooms.each do |room|
+      = render "room_card", room: room

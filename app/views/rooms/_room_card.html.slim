@@ -1,0 +1,9 @@
+.col
+  .card.h-100
+    .card-body
+      h2.h5 Номер #{room.number}
+      p.card-text = room.room_type
+      p.card-text
+        = number_to_currency(room.price_per_night, unit: "₽", format: "%n %u", precision: 2, separator: ",", delimiter: " ")
+        |  за ночь
+      = link_to "Подробнее", room_path(room), class: "btn btn-outline-primary"
