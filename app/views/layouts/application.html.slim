@@ -9,8 +9,10 @@ html lang="ru"
     = stylesheet_link_tag "application", "data-turbo-track": "reload"
     = javascript_importmap_tags
     script src="https://code.jquery.com/jquery-3.7.1.min.js" defer=true
+    link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css"
+    script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js" defer=true
+    = javascript_include_tag "booking_form", defer: true
     script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer=true
-
   body.d-flex.flex-column.min-vh-100
     header.bg-light.border-bottom
       .container.py-3

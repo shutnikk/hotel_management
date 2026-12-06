@@ -2,9 +2,7 @@
   h1 Номер #{@room.number}
   p Тип номера: #{@room.room_type}
   p Вместимость: #{@room.capacity} чел.
-  p
-    | Цена за ночь: 
-    = number_to_currency(@room.price_per_night, unit: "₽", format: "%n %u", precision: 2, separator: ",", delimiter: " ")
+  p Цена за ночь: #{room_price(@room)}
 
-  = render "bookings/booking_form"
-  = link_to "К списку номеров", rooms_path, class: "btn btn-link mt-3"
+  = link_to "Забронировать", new_booking_path(room_id: @room.id), class: "btn btn-primary"
+  = link_to "К списку номеров", rooms_path, class: "btn btn-link"

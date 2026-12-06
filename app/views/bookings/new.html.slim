@@ -1,0 +1,7 @@
+.container.py-4
+  h1 Новое бронирование
+
+  - if notice
+    .alert.alert-success = notice
+
+  = render "booking_form", booking: @booking, rooms: @rooms, guests: @guests

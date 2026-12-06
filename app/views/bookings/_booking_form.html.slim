@@ -1,3 +1,27 @@
-h2.h5.mt-4 Бронирование
-= form_with url: bookings_path do |form|
-  = form.submit "Забронировать", class: "btn btn-primary", disabled: true
+- if booking.errors.any?
+  .alert.alert-danger role="alert"
+    ul.mb-0
+      - booking.errors.full_messages.each do |message|
+        li = message
+
+= form_with model: booking, id: "booking-form" do |form|
+  .mb-3
+    = form.label :room_id, "Номер", class: "form-label"
+    - room_options = rooms.map { |room| ["№ #{room.number} · #{room.room_type} · #{room_price(room)} за ночь", room.id, { data: { price: room.price_per_night.to_s("F") } }] }
+    = form.select :room_id, room_options, { include_blank: "Выберите номер" }, { class: "form-select", required: true }
+
+  .mb-3
+    = form.label :guest_id, "Гость", class: "form-label"
+    = form.collection_select :guest_id, guests, :id, :name, { include_blank: "Выберите гостя" }, { class: "form-select", required: true }
+
+  .mb-3
+    = form.label :check_in, "Дата заезда", class: "form-label"
+    = form.text_field :check_in, class: "form-control", placeholder: "ГГГГ-ММ-ДД", autocomplete: "off", required: true
+
+  .mb-3
+    = form.label :check_out, "Дата выезда", class: "form-label"
+    = form.text_field :check_out, class: "form-control", placeholder: "ГГГГ-ММ-ДД", autocomplete: "off", required: true
+
+  p#booking-total aria-live="polite" Выберите номер и даты, чтобы увидеть стоимость.
+
+  = form.submit "Забронировать", class: "btn btn-primary"
