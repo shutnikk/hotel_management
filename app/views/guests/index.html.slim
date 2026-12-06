@@ -1,2 +1,19 @@
-h1 Guests#index
-p Find me in app/views/guests/index.html.slim
+.container.py-4
+  h1 Гости отеля
+
+  - if @guests.empty?
+    p Гостей пока нет.
+  - else
+    .table-responsive
+      table.table.table-striped
+        thead
+          tr
+            th Имя
+            th Электронная почта
+            th Телефон
+        tbody
+          - @guests.each do |guest|
+            tr
+              td = guest.name
+              td = guest.email
+              td = guest.phone

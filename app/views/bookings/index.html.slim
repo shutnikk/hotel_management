@@ -1,2 +1,33 @@
-h1 Bookings#index
-p Find me in app/views/bookings/index.html.slim
+.container.py-4
+  h1 = current_user.admin? ? "Все бронирования" : "Мои брони"
+
+  - if notice
+    .alert.alert-success = notice
+
+  - if current_user.admin?
+    = link_to "Новое бронирование", new_booking_path, class: "btn btn-primary mb-3"
+
+  - if @bookings.empty?
+    p Бронирований пока нет.
+  - else
+    .table-responsive
+      table.table.table-striped
+        thead
+          tr
+            th Номер
+            th Гость
+            th Заезд
+            th Выезд
+            th Статус
+            - if current_user.admin?
+              th Действия
+        tbody
+          - @bookings.each do |booking|
+            tr
+              td = booking.room.number
+              td = booking.guest.name
+              td = booking.check_in
+              td = booking.check_out
+              td = booking.status
+              - if current_user.admin?
+                td = link_to "Редактировать", edit_booking_path(booking)

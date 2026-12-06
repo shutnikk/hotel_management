@@ -1,0 +1,4 @@
+.container.py-4
+  h1 Редактирование брони
+  = render "booking_form", booking: @booking, rooms: @rooms, guests: @guests
+  = link_to "К списку бронирований", bookings_path, class: "btn btn-link mt-3"

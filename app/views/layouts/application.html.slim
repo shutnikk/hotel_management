@@ -13,17 +13,26 @@ html lang="ru"
     script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js" defer=true
     = javascript_include_tag "booking_form", defer: true
     script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer=true
+
   body.d-flex.flex-column.min-vh-100
     header.bg-light.border-bottom
       .container.py-3
         = link_to "Отель «Северный»", root_path, class: "h5 text-decoration-none text-dark"
-        nav.d-flex.flex-wrap.gap-3.mt-2
+        nav.d-flex.flex-wrap.align-items-center.gap-3.mt-2
           = link_to "Главная", root_path, class: "link-dark"
           = link_to "Об отеле", pages_about_path, class: "link-dark"
           = link_to "Контакты", pages_contact_path, class: "link-dark"
           = link_to "Номера", rooms_path, class: "link-dark"
-          = link_to "Гости", guests_path, class: "link-dark"
-          = link_to "Бронирования", bookings_path, class: "link-dark"
+
+          - if user_signed_in?
+            - if current_user.admin?
+              = link_to "Гости", guests_path, class: "link-dark"
+              = link_to "Бронирования", bookings_path, class: "link-dark"
+            - else
+              = link_to "Мои брони", bookings_path, class: "link-dark"
+            = button_to "Выйти", destroy_user_session_path, method: :delete, class: "btn btn-sm btn-outline-secondary"
+          - else
+            = link_to "Войти", new_user_session_path, class: "link-dark"
 
     main.flex-grow-1
       = yield

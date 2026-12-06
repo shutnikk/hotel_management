@@ -1,5 +1,28 @@
 .container.py-4
   h1.mb-4 Номера отеля
-  .row.row-cols-1.row-cols-md-3.g-3
-    - @rooms.each do |room|
-      = render "room_card", room: room
+
+  = form_with url: rooms_path, method: :get, class: "row g-3 mb-4 align-items-end" do
+    .col-md-3
+      = label_tag :check_in, "Дата заезда", class: "form-label"
+      = date_field_tag :check_in, @filters[:check_in], class: "form-control"
+    .col-md-3
+      = label_tag :check_out, "Дата выезда", class: "form-label"
+      = date_field_tag :check_out, @filters[:check_out], class: "form-control"
+    .col-md-2
+      = label_tag :capacity, "Число гостей", class: "form-label"
+      = number_field_tag :capacity, @filters[:capacity], min: 1, class: "form-control"
+    .col-md-2
+      = label_tag :room_type, "Тип номера", class: "form-label"
+      = select_tag :room_type, options_for_select(@room_types, @filters[:room_type]), include_blank: "Все типы", class: "form-select"
+    .col-md-2
+      = submit_tag "Найти", class: "btn btn-primary"
+      = link_to "Сбросить", rooms_path, class: "btn btn-link"
+
+  - if @filter_error
+    .alert.alert-warning = @filter_error
+  - elsif @rooms.empty?
+    p По этим параметрам номера не найдены.
+  - else
+    .row.row-cols-1.row-cols-md-3.g-3
+      - @rooms.each do |room|
+        = render "room_card", room: room

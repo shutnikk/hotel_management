@@ -24,4 +24,4 @@
 
   p#booking-total aria-live="polite" Выберите номер и даты, чтобы увидеть стоимость.
 
-  = form.submit "Забронировать", class: "btn btn-primary"
+  = form.submit(booking.persisted? ? "Сохранить изменения" : "Забронировать", class: "btn btn-primary")
