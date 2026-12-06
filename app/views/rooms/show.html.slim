@@ -4,5 +4,24 @@
   p Вместимость: #{@room.capacity} чел.
   p Цена за ночь: #{room_price(@room)}
 
-  = link_to "Забронировать", new_booking_path(room_id: @room.id), class: "btn btn-primary"
+  - if @room.photos.attached?
+    h2.h5 Фотографии номера
+    .row.row-cols-1.row-cols-md-3.g-3.mb-3
+      - @room.photos.attachments.each do |photo|
+        .col
+          = image_tag room_photo_path(@room, photo), class: "img-fluid rounded", alt: "Фото номера #{@room.number}"
+
+  - if current_user.admin?
+    h2.h5.mt-4 Загрузка фотографий
+    - if notice
+      .alert.alert-success = notice
+    - if alert
+      .alert.alert-danger = alert
+    = form_with url: room_photos_path(@room), multipart: true, class: "mb-3" do |form|
+      .mb-3
+        = form.label :photos, "Выберите фотографии", class: "form-label"
+        = form.file_field :photos, multiple: true, include_hidden: false, accept: "image/jpeg,image/png,image/webp", class: "form-control", required: true
+      = form.submit "Загрузить фотографии", class: "btn btn-primary"
+    = link_to "Забронировать", new_booking_path(room_id: @room.id), class: "btn btn-primary"
+
   = link_to "К списку номеров", rooms_path, class: "btn btn-link"

@@ -19,6 +19,7 @@
             th Заезд
             th Выезд
             th Статус
+            th Документ
             - if current_user.admin?
               th Действия
         tbody
@@ -29,5 +30,8 @@
               td = booking.check_in
               td = booking.check_out
               td = booking.status
+              td
+                - if booking.document.attached?
+                  = link_to "Скачать", booking_document_path(booking), data: { turbo: false }
               - if current_user.admin?
                 td = link_to "Редактировать", edit_booking_path(booking)
