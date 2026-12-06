@@ -3,7 +3,7 @@ class RoomsController < ApplicationController
   before_action :require_admin!, except: %i[index show]
 
   def index
-    @filters = params.permit(:check_in, :check_out, :capacity, :room_type)
+    @filters = params.permit(:check_in, :check_out, :capacity, :room_type, :min_price, :max_price)
     @room_types = Room.distinct.order(:room_type).pluck(:room_type).compact
     @rooms = Room.order(:number)
 
@@ -15,7 +15,9 @@ class RoomsController < ApplicationController
       @rooms = @rooms.where(room_type: @filters[:room_type])
     end
 
-    filter_by_dates
+    filter_by_price
+    filter_by_dates unless @filter_error
+    render partial: "rooms/rooms_frame" if turbo_frame_request?
   end
 
   def show
@@ -23,6 +25,28 @@ class RoomsController < ApplicationController
   end
 
   private
+
+  def filter_by_price
+    min_price = parse_price(@filters[:min_price])
+    max_price = parse_price(@filters[:max_price])
+
+    raise ArgumentError if min_price && max_price && min_price > max_price
+
+    @rooms = @rooms.where("price_per_night >= ?", min_price) if min_price
+    @rooms = @rooms.where("price_per_night <= ?", max_price) if max_price
+  rescue ArgumentError
+    @filter_error = "Укажите неотрицательные цены. Цена «от» не должна превышать цену «до»."
+    @rooms = @rooms.none
+  end
+
+  def parse_price(value)
+    return if value.blank?
+
+    price = BigDecimal(value.to_s.tr(",", "."), exception: false)
+    raise ArgumentError unless price&.finite? && price >= 0
+
+    price
+  end
 
   def filter_by_dates
     return if @filters[:check_in].blank? && @filters[:check_out].blank?
