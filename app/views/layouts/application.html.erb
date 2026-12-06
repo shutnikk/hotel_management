@@ -11,6 +11,11 @@
   </head>
 
   <body>
+<nav>
+  <%= link_to "Главная", pages_home_path %> |
+  <%= link_to "Об отеле", pages_about_path %> |
+  <%= link_to "Контакты", pages_contact_path %>
+</nav>
     <%= yield %>
   </body>
 </html>
