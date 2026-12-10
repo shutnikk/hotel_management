@@ -1,0 +1,38 @@
+.container.py-4
+  h1 Новый гость
+
+  - if @guest.errors.any?
+    .alert.alert-danger role="alert"
+      ul.mb-0
+        - @guest.errors.full_messages.each do |message|
+          li = message
+
+  = form_with model: @guest do |form|
+    .mb-3
+      = form.label :name, "Имя", class: "form-label"
+      = form.text_field :name, class: "form-control", required: true
+    .mb-3
+      = form.label :email, "Электронная почта", class: "form-label"
+      = form.email_field :email, class: "form-control", required: true
+    .mb-3
+      = form.label :phone, "Телефон", class: "form-label"
+      = form.telephone_field :phone, class: "form-control"
+
+    h2.h5 Бронирования
+    p.text-muted Незаполненные блоки будут пропущены.
+
+    = form.fields_for :bookings do |booking_form|
+      fieldset.border.rounded.p-3.mb-3
+        legend.h6 Бронь #{booking_form.index + 1}
+        .mb-3
+          = booking_form.label :room_id, "Номер", class: "form-label"
+          = booking_form.collection_select :room_id, @rooms, :id, :number, { include_blank: "Выберите номер" }, { class: "form-select" }
+        .mb-3
+          = booking_form.label :check_in, "Дата заезда", class: "form-label"
+          = booking_form.date_field :check_in, class: "form-control"
+        .mb-3
+          = booking_form.label :check_out, "Дата выезда", class: "form-label"
+          = booking_form.date_field :check_out, class: "form-control"
+
+    = form.submit "Сохранить гостя", class: "btn btn-primary"
+    = link_to "К списку гостей", guests_path, class: "btn btn-link"

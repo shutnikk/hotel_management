@@ -4,7 +4,7 @@
       - booking.errors.full_messages.each do |message|
         li = message
 
-= form_with model: booking, id: "booking-form" do |form|
+= form_with model: booking, id: "booking-form", multipart: true do |form|
   .mb-3
     = form.label :room_id, "Номер", class: "form-label"
     - room_options = rooms.map { |room| ["№ #{room.number} · #{room.room_type} · #{room_price(room)} за ночь", room.id, { data: { price: room.price_per_night.to_s("F") } }] }
@@ -12,7 +12,22 @@
 
   .mb-3
     = form.label :guest_id, "Гость", class: "form-label"
-    = form.collection_select :guest_id, guests, :id, :name, { include_blank: "Выберите гостя" }, { class: "form-select", required: true }
+    = form.collection_select :guest_id, guests, :id, :name, { include_blank: "Выберите гостя" }, { class: "form-select", required: booking.persisted? }
+
+  - if booking.new_record?
+    fieldset.border.rounded.p-3.mb-3
+      legend.h6 Или добавьте нового гостя
+      - new_guest = booking.guest&.new_record? ? booking.guest : Guest.new
+      = form.fields_for :guest, new_guest do |guest_form|
+        .mb-3
+          = guest_form.label :name, "Имя", class: "form-label"
+          = guest_form.text_field :name, class: "form-control"
+        .mb-3
+          = guest_form.label :email, "Электронная почта", class: "form-label"
+          = guest_form.email_field :email, class: "form-control"
+        .mb-3
+          = guest_form.label :phone, "Телефон", class: "form-label"
+          = guest_form.telephone_field :phone, class: "form-control"
 
   .mb-3
     = form.label :check_in, "Дата заезда", class: "form-label"
@@ -21,9 +36,11 @@
   .mb-3
     = form.label :check_out, "Дата выезда", class: "form-label"
     = form.text_field :check_out, class: "form-control", placeholder: "ГГГГ-ММ-ДД", autocomplete: "off", required: true
+
   .mb-3
     = form.label :document, "Документ бронирования (PDF)", class: "form-label"
     = form.file_field :document, accept: "application/pdf", class: "form-control"
+
   p#booking-total aria-live="polite" Выберите номер и даты, чтобы увидеть стоимость.
 
   = form.submit(booking.persisted? ? "Сохранить изменения" : "Забронировать", class: "btn btn-primary")

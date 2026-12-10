@@ -55,6 +55,12 @@ class BookingsController < ApplicationController
   end
 
   def booking_params
-    params.require(:booking).permit(:room_id, :guest_id, :check_in, :check_out, :document)
+    attributes = params.require(:booking).permit(
+      :room_id, :guest_id, :check_in, :check_out, :document,
+      guest_attributes: %i[name email phone]
+    )
+
+    attributes.delete(:guest_attributes) if attributes[:guest_id].present? || action_name == "update"
+    attributes
   end
 end

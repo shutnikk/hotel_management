@@ -1,6 +1,9 @@
 .container.py-4
   h1 Гости отеля
+  - if notice
+    .alert.alert-success = notice
 
+  = link_to "Новый гость", new_guest_path, class: "btn btn-primary mb-3"
   - if @guests.empty?
     p Гостей пока нет.
   - else

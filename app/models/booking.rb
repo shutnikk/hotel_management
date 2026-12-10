@@ -1,8 +1,10 @@
 class Booking < ApplicationRecord
   belongs_to :room
   belongs_to :guest
+  accepts_nested_attributes_for :guest, reject_if: :all_blank
   has_one_attached :document
   before_validation :set_default_status, on: :create
+  validates :check_in, :check_out, presence: true, on: :create
   validate :check_out_after_check_in
   validate :validate_document
   before_save :ensure_room_is_available
